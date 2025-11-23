@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>CV | Straton A. Ambaka</title>
+    <meta name="description" content="CV of Straton A. Ambaka - Data Scientist & Geospatial Developer">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Color Palette */
+            --primary: #0f172a;
+            /* Slate 900 - Main Dark */
+            --secondary: #334155;
+            /* Slate 700 - Text Dark */
+            --accent: #2563eb;
+            /* Royal Blue - Highlights */
+            --accent-light: #eff6ff;
+            /* Very light blue background */
+            --text-body: #475569;
+            /* Slate 600 */
+            --border: #e2e8f0;
+            /* Light Grey */
+            --white: #ffffff;
+
+            /* Dimensions */
+            --sidebar-width: 280px;
+            --page-width: 210mm;
+            --page-height: 296mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 10.5pt;
+            color: var(--text-body);
+            line-height: 1.5;
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* --- A4 Container --- */
+        .resume-container {
+            width: var(--page-width);
+            min-height: var(--page-height);
+            margin: 40px auto;
+            background: var(--white);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            display: flex;
+            position: relative;
+        }
+
+        /* --- Left Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: var(--white);
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            flex-shrink: 0;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            object-fit: cover;
+            margin: 0 auto 10px auto;
+            display: block;
+            background-color: #1e293b;
+        }
+
+        .sidebar-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--white);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 9.5pt;
+            color: #cbd5e1;
+        }
+
+        .contact-info i {
+            color: var(--accent);
+            margin-top: 3px;
+        }
+
+        .contact-info a {
+            color: inherit;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        /* Education Item */
+        .edu-item {
+            margin-bottom: 18px;
+        }
+
+        .edu-degree {
+            font-weight: 700;
+            color: var(--white);
+            display: block;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .edu-school {
+            color: #94a3b8;
+            font-size: 9pt;
+            display: block;
+        }
+
+        .edu-date {
+            color: var(--accent);
+            font-size: 9pt;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .edu-note {
+            font-size: 8.5pt;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+
+        /* Skills */
+        .skill-section h4 {
+            color: #94a3b8;
+            font-size: 9pt;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            margin-top: 15px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 9pt;
+            color: #e2e8f0;
+        }
+
+        /* Referees Sidebar */
+        .referee {
+            margin-bottom: 15px;
+            font-size: 9pt;
+        }
+
+        .ref-name {
+            color: var(--white);
+            font-weight: 700;
+            display: block;
+        }
+
+        .ref-role {
+            color: #94a3b8;
+            display: block;
+            font-size: 8.5pt;
+        }
+
+        .ref-email {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 8.5pt;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .header-name h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32pt;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .header-name h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14pt;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            font-size: 10pt;
+            color: var(--secondary);
+            margin-bottom: 35px;
+            border-left: 4px solid var(--border);
+            padding-left: 15px;
+        }
+
+        /* Section Styles */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        /* Timeline Experience */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        .job-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .job-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            background: var(--white);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .job-role {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11pt;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .job-date {
+            font-size: 9pt;
+            font-weight: 600;
+            color: var(--white);
+            background: var(--secondary);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .job-company {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 10pt;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .job-duties {
+            list-style: none;
+        }
+
+        .job-duties li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 4px;
+            font-size: 10pt;
+        }
+
+        .job-duties li::before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Projects Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .project-title-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .p-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 10pt;
+        }
+
+        .p-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 9pt;
+        }
+
+        .p-desc {
+            font-size: 9.5pt;
+            margin-bottom: 10px;
+        }
+
+        .p-tech {
+            font-size: 8.5pt;
+            font-family: monospace;
+            color: var(--secondary);
+            background: var(--border);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* Print Button */
+        .btn-print {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+
+        .btn-print:hover {
+            transform: translateY(-3px);
+        }
+
+        /* --- Print Media Query --- */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .resume-container {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                height: auto;
+            }
+
+            .btn-print {
+                display: none;
+            }
+
+            .sidebar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                background: #0f172a !important;
+            }
+
+            .job-date {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                background: #334155 !important;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            /* Prevent break inside elements */
+            .job-item,
+            .project-card,
+            .edu-item {
+                break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .resume-container {
+                flex-direction: column;
+                width: 100%;
+                height: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-name h1 {
+                font-size: 24pt;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="btn-print" onclick="window.print()">
+        <i class="bi bi-printer"></i> Save as PDF
+    </button>
+
+    <div class="resume-container">
+
+        <aside class="sidebar">
+            <img src="image.jpeg" alt="Profile" class="profile-img">
+
+            <div class="sidebar-header">Contact</div>
+            <ul class="contact-info">
+                <li><i class="bi bi-envelope-fill"></i> <a
+                        href="mailto:amodorastraton@gmail.com">amodorastraton@gmail.com</a></li>
+                <li><i class="bi bi-telephone-fill"></i> <a href="tel:+254742440207">+254 742 440 207</a></li>
+                <li><i class="bi bi-linkedin"></i> <a
+                        href="https://linkedin.com/in/straton-ambaka">in/straton-ambaka</a></li>
+                <li><i class="bi bi-github"></i> <a href="https://github.com/Straton12">github.com/Straton12</a></li>
+                <li><i class="bi bi-geo-alt-fill"></i> Awendo, Kenya</li>
+            </ul>
+
+            <div class="sidebar-header" style="margin-top: 20px;">Education</div>
+
+            <div class="edu-item">
+                <span class="edu-degree">M.Sc. Data Science & Analytics</span>
+                <span class="edu-date">2024 – Present</span>
+                <span class="edu-school">Strathmore University</span>
+                <span class="edu-note">Thesis: ML Applications in Geospatial Analytics</span>
+            </div>
+
+            <div class="edu-item">
+                <span class="edu-degree">B.Sc. Geospatial Info. Science</span>
+                <span class="edu-date">2019 – 2023</span>
+                <span class="edu-school">Maseno University</span>
+                <span class="edu-note">Focus: Spatial Analytics & Automation</span>
+            </div>
+
+            <div class="sidebar-header" style="margin-top: 20px;">Tech Stack</div>
+
+            <div class="skill-section">
+                <h4>Core & Languages</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">R</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">JavaScript</span>
+                </div>
+
+                <h4>Geospatial (GIS)</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">QGIS</span>
+                    <span class="skill-tag">ArcGIS Pro</span>
+                    <span class="skill-tag">PostGIS</span>
+                    <span class="skill-tag">GeoPandas</span>
+                    <span class="skill-tag">Leaflet</span>
+                </div>
+
+                <h4>Cloud & DevOps</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Azure</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">FastAPI</span>
+                    <span class="skill-tag">TensorFlow</span>
+                </div>
+            </div>
+
+            <div class="sidebar-header" style="margin-top: 30px;">Referees</div>
+            <div class="referee">
+                <span class="ref-name">Dr. Alando Walter</span>
+                <span class="ref-role">Head, GIS Dept, Maseno Univ.</span>
+                <a href="mailto:walter.alando@maseno.ac.ke" class="ref-email">walter.alando@maseno.ac.ke</a>
+            </div>
+            <div class="referee">
+                <span class="ref-name">Dr. Herbert L. Chamwada</span>
+                <span class="ref-role">Lecturer, Maseno Univ.</span>
+                <a href="mailto:hchamwada@maseno.ac.ke" class="ref-email">hchamwada@maseno.ac.ke</a>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="header-name">
+                <h1>Straton A. Ambaka</h1>
+                <h2>Data Scientist & Geospatial Developer</h2>
+            </header>
+
+            <div class="summary">
+                Innovative and impact-driven professional passionate about building intelligent, data-driven, and
+                spatially aware systems. Skilled in predictive modeling, GIS analytics, and AI-based automation. Expert
+                in translating technical complexity into practical insights for multidisciplinary teams in healthcare,
+                agriculture, and infrastructure.
+            </div>
+
+            <section>
+                <div class="section-title">
+                    <i class="bi bi-briefcase-fill"></i> Professional Experience
+                </div>
+
+                <div class="timeline">
+                    <div class="job-item">
+                        <div class="job-header">
+                            <span class="job-role">Research Scholar & ML Instructor</span>
+                            <span class="job-date">May 2023 – Present</span>
+                        </div>
+                        <span class="job-company">Strathmore University | Nairobi</span>
+                        <ul class="job-duties">
+                            <li>Delivering hands-on instruction in <strong>Python, Machine Learning, and Data
+                                    Analysis</strong> for academic and applied research cohorts.</li>
+                            <li>Designed and implemented a modular ML curriculum covering model explainability,
+                                deployment strategies, and real-world applications.</li>
+                            <li>Supervising data-driven research projects applying <strong>AI and geospatial
+                                    intelligence</strong> in agriculture, healthcare, and finance.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-item">
+                        <div class="job-header">
+                            <span class="job-role">Geospatial Data Analyst</span>
+                            <span class="job-date">Dec 2023 – May 2024</span>
+                        </div>
+                        <span class="job-company">Digireg Ltd | Nairobi</span>
+                        <ul class="job-duties">
+                            <li>Enhanced tax and infrastructure management for Dutch municipalities through advanced
+                                <strong>spatial analytics</strong>.</li>
+                            <li>Automated geospatial workflows using <strong>Python and PostGIS</strong>, reducing
+                                reporting turnaround time by <strong>40%</strong>.</li>
+                            <li>Designed web-based dashboards visualizing municipal land and property changes to
+                                facilitate data-driven urban planning.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-item">
+                        <div class="job-header">
+                            <span class="job-role">Surveyor / Geospatial Analyst</span>
+                            <span class="job-date">Jul 2023 – Dec 2023</span>
+                        </div>
+                        <span class="job-company">Kibos Sugar Ltd | Kisumu</span>
+                        <ul class="job-duties">
+                            <li>Utilized <strong>GIS and remote sensing</strong> to map sugarcane farms, assess soil
+                                health, and monitor crop growth patterns.</li>
+                            <li>Automated data cleaning workflows with Python, cutting manual processing effort by over
+                                <strong>50%</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-title">
+                    <i class="bi bi-code-square"></i> Featured Projects
+                </div>
+
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div class="project-title-row">
+                            <span class="p-title">AutoML Insurance Fraud Platform</span>
+                            <a href="https://analytics.minet.co.ke" class="p-link" target="_blank">View Live <i
+                                    class="bi bi-box-arrow-up-right"></i></a>
+                        </div>
+                        <p class="p-desc">Full AutoML system to predict claim outcomes and detect fraud. Deployed on
+                            Azure.</p>
+                        <span class="p-tech">Azure, FastAPI, Docker, Python</span>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-title-row">
+                            <span class="p-title">Kenyan National Dashboard</span>
+                            <a href="https://kenya-projects-monitoring.onrender.com" class="p-link" target="_blank">View
+                                Live <i class="bi bi-box-arrow-up-right"></i></a>
+                        </div>
+                        <p class="p-desc">Transparency dashboard monitoring national development projects, budgets, and
+                            status.</p>
+                        <span class="p-tech">Django, Leaflet, PostGIS</span>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-title-row">
+                            <span class="p-title">Maternity Access Analysis</span>
+                            <a href="https://github.com/Straton12" class="p-link" target="_blank">GitHub <i
+                                    class="bi bi-github"></i></a>
+                        </div>
+                        <p class="p-desc">Geospatial decision support system using buffer analysis (2–15km) for hospital
+                            access.</p>
+                        <span class="p-tech">Spatial Analysis, Python, GIS</span>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-title-row">
+                            <span class="p-title">Satellite Image Segmentation</span>
+                        </div>
+                        <p class="p-desc">ResNet–UNet model with SE blocks for building footprint extraction. Improved
+                            IoU by 12%.</p>
+                        <span class="p-tech">PyTorch, Deep Learning</span>
+                    </div>
+                </div>
+            </section>
+
+            <section style="margin-top: 25px;">
+                <div class="section-title">
+                    <i class="bi bi-award-fill"></i> Certifications
+                </div>
+                <ul class="job-duties" style="margin-top: 10px;">
+                    <li><strong>Esri MOOC: Cartography</strong> (2024)</li>
+                    <li><strong>Full Stack Web Development</strong> (Django, JS) - eMobilis Institute (2023)</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
